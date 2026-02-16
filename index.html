@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyEman - مركز خدمة العملاء الذكي | AI Customer Service Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #0ea5e9;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --dark-3: #334155;
+            --light: #f8fafc;
+            --light-2: #e2e8f0;
+            --light-3: #cbd5e1;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+            --gradient-2: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
+            --gradient-3: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--light);
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .nav-logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light-3);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--light);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .lang-toggle {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary-light);
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 2rem 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--light-3);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--light-3);
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--light);
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--light-3);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--dark-2);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon.purple { background: rgba(99, 102, 241, 0.15); }
+        .card-icon.blue { background: rgba(14, 165, 233, 0.15); }
+        .card-icon.green { background: rgba(16, 185, 129, 0.15); }
+        .card-icon.red { background: rgba(244, 63, 94, 0.15); }
+        .card-icon.yellow { background: rgba(245, 158, 11, 0.15); }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--light);
+        }
+
+        .card p {
+            color: var(--light-3);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            color: var(--light-3);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Architecture Section */
+        .arch-image {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .arch-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .arch-image .caption {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--light-3);
+        }
+
+        /* Database Schema */
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: var(--dark-2);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+
+        .schema-table th {
+            background: rgba(99, 102, 241, 0.15);
+            padding: 14px 20px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .schema-table td {
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            color: var(--light-3);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+        }
+
+        .schema-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schema-table code {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+        }
+
+        /* Timeline / Roadmap */
+        .timeline {
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-1);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -40px;
+            top: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--dark);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--dark-2);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .timeline-phase {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            color: var(--light-3);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* Flow Section */
+        .flow-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .flow-card {
+            background: var(--dark-2);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .flow-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .flow-card-content {
+            padding: 24px;
+        }
+
+        .flow-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .flow-card p {
+            color: var(--light-3);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-existing {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .status-enhance {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .status-new {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+        }
+
+        /* Comparison Table */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .comparison-card {
+            background: var(--dark-2);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+
+        .comparison-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SLA Table */
+        .sla-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .sla-card {
+            background: var(--dark-2);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .sla-card .priority {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .sla-card .time {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sla-card .unit {
+            font-size: 0.85rem;
+            color: var(--light-3);
+        }
+
+        /* Lovable Prompt Section */
+        .prompt-box {
+            background: var(--dark-2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .prompt-box::before {
+            content: 'Lovable AI Prompt';
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .prompt-box pre {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: var(--light-3);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-2);
+            border-top: 1px solid rgba(99, 102, 241, 0.15);
+            padding: 40px 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--light-3);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { flex-direction: column; gap: 24px; }
+            .nav-links { display: none; }
+            .section { padding: 60px 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .flow-container { grid-template-columns: 1fr; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .sla-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+        }
+
+        /* Tab system */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--dark-2);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--light-3);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: rgba(99, 102, 241, 0.08);
+            border-right: 4px solid var(--primary);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box p {
+            color: var(--light-3);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .highlight-box strong {
+            color: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">M</div>
+            <span class="nav-logo-text">MyEman AI Service Center</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#overview" class="active" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</a></li>
+            <li><a href="#components" data-ar="المكونات" data-en="Components">المكونات</a></li>
+            <li><a href="#architecture" data-ar="البنية" data-en="Architecture">البنية</a></li>
+            <li><a href="#database" data-ar="قاعدة البيانات" data-en="Database">قاعدة البيانات</a></li>
+            <li><a href="#flows" data-ar="سير العمل" data-en="Workflows">سير العمل</a></li>
+            <li><a href="#sla" data-ar="اتفاقية الخدمة" data-en="SLA">اتفاقية الخدمة</a></li>
+            <li><a href="#roadmap" data-ar="خطة التنفيذ" data-en="Roadmap">خطة التنفيذ</a></li>
+            <li><a href="#prompts" data-ar="أوامر Lovable" data-en="Lovable Prompts">أوامر Lovable</a></li>
+        </ul>
+        <button class="lang-toggle" onclick="toggleLanguage()" id="langBtn">English</button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="overview">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span>🤖</span>
+            <span id="heroBadge">مواصفات النظام - الإصدار 1.0</span>
+        </div>
+        <h1 id="heroTitle">مركز خدمة العملاء الذكي</h1>
+        <p id="heroDesc">نظام متكامل يجمع بين الذكاء الاصطناعي والدعم البشري لتقديم تجربة خدمة عملاء استثنائية لعملاء MyEman في بوابة إدارة الشركات</p>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label" id="statComponents">مكونات رئيسية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label" id="statTables">جداول قاعدة بيانات جديدة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label" id="statWeeks">أسابيع للتنفيذ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label" id="statAvail">توفر المساعد الذكي</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Current State Section -->
+<section class="section" id="current-state">
+    <div class="section-header">
+        <div class="section-tag" id="currentTag">الوضع الحالي</div>
+        <h2 class="section-title" id="currentTitle">تحليل النظام الحالي</h2>
+        <p class="section-desc" id="currentDesc">بناءً على تحليل شامل لكود MyEman الحالي، تم تحديد المكونات الموجودة والمكونات التي تحتاج إلى بناء أو تطوير</p>
+    </div>
+
+    <div class="comparison-grid">
+        <div class="comparison-card">
+            <h3>
+                <span class="status-badge status-existing">✓ موجود</span>
+                <span id="existingTitle">مكونات موجودة</span>
+            </h3>
+            <ul class="feature-list" id="existingList">
+                <li>المساعد الذكي (AI Assistant) - يعمل بالكامل عبر Lovable AI Gateway + Gemini 2.5 Pro</li>
+                <li>دعم 10 لغات (العربية، الإنجليزية، الأردية، الهندية، التاغالوغ، البنغالية، المالايالامية، التاميلية، النيبالية، الصينية)</li>
+                <li>تحليل مستندات الشركة والموظفين تلقائياً</li>
+                <li>سجل المحادثات (ai_assistant_conversations + ai_assistant_messages)</li>
+                <li>نظام تذاكر أساسي (support_tickets) مع 6 فئات</li>
+                <li>نظام إشعارات البريد الإلكتروني عبر Resend API</li>
+                <li>رفع المستندات في المحادثة (PDF, صور, Word)</li>
+                <li>قواعد أمان صارمة (لا مشاركة بيانات بين الشركات)</li>
+            </ul>
+        </div>
+        <div class="comparison-card">
+            <h3>
+                <span class="status-badge status-new">⚡ مطلوب بناؤه</span>
+                <span id="newTitle">مكونات جديدة</span>
+            </h3>
+            <ul class="feature-list" id="newList">
+                <li>نظام تذاكر متقدم مع محادثات ومرفقات وأولويات</li>
+                <li>صفحة "تذاكري" في بوابة العميل لتتبع التذاكر</li>
+                <li>لوحة إدارة التذاكر في بوابة المدير</li>
+                <li>نظام الدردشة المباشرة مع التحويل البشري</li>
+                <li>لوحة تحكم موظف خدمة العملاء (CSR Dashboard)</li>
+                <li>صفحة مركز الدعم الموحد (/client/support)</li>
+                <li>قاعدة المعرفة / الأسئلة الشائعة</li>
+                <li>تنبيهات SLA وإشعارات تحديث التذاكر</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Components Section -->
+<section class="section" id="components">
+    <div class="section-header">
+        <div class="section-tag" id="compTag">المكونات الرئيسية</div>
+        <h2 class="section-title" id="compTitle">ثلاثة أركان لخدمة عملاء متكاملة</h2>
+        <p class="section-desc" id="compDesc">كل مكون مصمم ليعمل بشكل مستقل وبالتكامل مع المكونات الأخرى لتقديم تجربة سلسة</p>
+    </div>
+
+    <div class="cards-grid">
+        <!-- AI Assistant Card -->
+        <div class="card fade-in">
+            <div class="card-icon purple">🤖</div>
+            <h3 id="aiTitle">المساعد الذكي (EMAN Assistant)</h3>
+            <span class="status-badge status-existing" id="aiStatus">✓ موجود - يحتاج تحسينات</span>
+            <p id="aiDesc" style="margin-top: 12px;">نقطة الاتصال الأولى للعملاء. متاح على مدار الساعة ويعرف جميع خدمات وأسعار MyEman. يقدم إجابات فورية ويحلل بيانات الشركة تلقائياً.</p>
+            <ul class="feature-list" id="aiFeatures">
+                <li>متاح 24/7 بدون توقف</li>
+                <li>يعرف جميع الخدمات والأسعار والإجراءات</li>
+                <li>يتتبع حالة الطلبات ويحلل المستندات</li>
+                <li>يقترح خدمات بناءً على حالة الشركة</li>
+                <li>لا يُنشئ طلبات جديدة (معلومات فقط)</li>
+                <li>زر "تحدث مع موظف" للتحويل البشري (جديد)</li>
+                <li>كشف المشاعر السلبية والعرض التلقائي للتحويل (جديد)</li>
+            </ul>
+        </div>
+
+        <!-- Ticketing System Card -->
+        <div class="card fade-in">
+            <div class="card-icon blue">🎫</div>
+            <h3 id="ticketTitle">نظام التذاكر المتقدم</h3>
+            <span class="status-badge status-enhance" id="ticketStatus">⚡ يحتاج تطوير كبير</span>
+            <p id="ticketDesc" style="margin-top: 12px;">نظام شامل لإنشاء وتتبع وإدارة طلبات الدعم. يتضمن محادثات مترابطة ومرفقات وتتبع SLA وإشعارات بريد إلكتروني تلقائية.</p>
+            <ul class="feature-list" id="ticketFeatures">
+                <li>إنشاء تذاكر من البوابة أو من صفحة الطلب أو من المساعد الذكي</li>
+                <li>محادثات مترابطة بين العميل وموظف الدعم</li>
+                <li>مرفقات ملفات (PDF, صور, مستندات)</li>
+                <li>أولويات (عاجل، مرتفع، متوسط، منخفض)</li>
+                <li>تعيين التذاكر لموظفي الدعم</li>
+                <li>إشعارات بريد إلكتروني عند كل تحديث</li>
+                <li>إغلاق تلقائي بعد 7 أيام من الحل</li>
+            </ul>
+        </div>
+
+        <!-- Live Chat Card -->
+        <div class="card fade-in">
+            <div class="card-icon green">💬</div>
+            <h3 id="chatTitle">الدردشة المباشرة مع التحويل البشري</h3>
+            <span class="status-badge status-new" id="chatStatus">🆕 جديد بالكامل</span>
+            <p id="chatDesc" style="margin-top: 12px;">نظام دردشة فورية يسمح بالانتقال السلس من المساعد الذكي إلى موظف خدمة عملاء حقيقي خلال ساعات العمل، مع نقل كامل سياق المحادثة.</p>
+            <ul class="feature-list" id="chatFeatures">
+                <li>متاح خلال ساعات العمل (9 صباحاً - 6 مساءً، الأحد-الخميس)</li>
+                <li>نقل كامل محادثة AI إلى موظف الدعم</li>
+                <li>نظام طابور مع وقت انتظار تقديري</li>
+                <li>موظف الدعم يرى كامل سجل المحادثة مع AI</li>
+                <li>إمكانية إنشاء تذكرة من المحادثة</li>
+                <li>حفظ كامل سجل المحادثة</li>
+                <li>خارج ساعات العمل: عرض إنشاء تذكرة بديلاً</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Architecture Section -->
+<section class="section" id="architecture">
+    <div class="section-header">
+        <div class="section-tag" id="archTag">البنية التقنية</div>
+        <h2 class="section-title" id="archTitle">هندسة النظام</h2>
+        <p class="section-desc" id="archDesc">النظام مبني على البنية التحتية الحالية لـ MyEman باستخدام React + Supabase + Lovable AI</p>
+    </div>
+
+    <div class="arch-image fade-in">
+        <img src="images/arch_diagram.png" alt="System Architecture Diagram">
+        <div class="caption" id="archCaption">مخطط البنية العامة لمركز خدمة العملاء الذكي</div>
+    </div>
+
+    <div class="highlight-box">
+        <p id="archHighlight"><strong>ملاحظة مهمة:</strong> النظام يستخدم Lovable AI Gateway الموجود حالياً للتواصل مع Google Gemini 2.5 Pro. لا حاجة لإضافة ChatGPT API أو أي خدمة خارجية أخرى. جميع المكونات الجديدة ستُبنى داخل نفس البنية التحتية الحالية (Supabase Edge Functions + React Frontend).</p>
+    </div>
+
+    <div class="cards-grid" style="margin-top: 30px;">
+        <div class="card">
+            <div class="card-icon purple">⚛️</div>
+            <h3 id="frontendTitle">الواجهة الأمامية (Frontend)</h3>
+            <p id="frontendDesc">React + TypeScript + Vite + TailwindCSS + shadcn/ui. مكونات جديدة ستُضاف إلى بوابة العميل الحالية تحت مسار /client/support مع تكامل كامل مع نظام التوجيه والتخويل الموجود.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon blue">🔧</div>
+            <h3 id="backendTitle">الخلفية (Backend)</h3>
+            <p id="backendDesc">Supabase Edge Functions (Deno Runtime) + PostgreSQL + Row Level Security. وظائف جديدة ستُضاف لإدارة الدردشة المباشرة وإشعارات التذاكر، بالإضافة إلى توسيع الوظائف الحالية.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon green">🧠</div>
+            <h3 id="aiEngineTitle">محرك الذكاء الاصطناعي</h3>
+            <p id="aiEngineDesc">Lovable AI Gateway → Google Gemini 2.5 Pro. الوظيفة الحالية ai-assistant ستُحسّن بإضافة كشف المشاعر وآلية التحويل البشري. لا حاجة لتغيير المزود أو إضافة API جديد.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Database Section -->
+<section class="section" id="database">
+    <div class="section-header">
+        <div class="section-tag" id="dbTag">قاعدة البيانات</div>
+        <h2 class="section-title" id="dbTitle">مخطط قاعدة البيانات</h2>
+        <p class="section-desc" id="dbDesc">الجداول الجديدة والتعديلات المطلوبة على قاعدة بيانات Supabase PostgreSQL</p>
+    </div>
+
+    <div class="arch-image fade-in">
+        <img src="images/db_schema.png" alt="Database Schema Diagram">
+        <div class="caption" id="dbCaption">مخطط العلاقات بين الجداول (Entity Relationship Diagram)</div>
+    </div>
+
+    <!-- Tabs for each table -->
+    <div class="tabs" id="dbTabs">
+        <button class="tab-btn active" onclick="showTab('tab-tickets')">support_tickets</button>
+        <button class="tab-btn" onclick="showTab('tab-messages')">ticket_messages</button>
+        <button class="tab-btn" onclick="showTab('tab-attachments')">ticket_attachments</button>
+        <button class="tab-btn" onclick="showTab('tab-sessions')">live_chat_sessions</button>
+        <button class="tab-btn" onclick="showTab('tab-chat-msgs')">live_chat_messages</button>
+    </div>
+
+    <!-- support_tickets -->
+    <div class="tab-content active" id="tab-tickets">
+        <div class="highlight-box">
+            <p><strong>support_tickets</strong> - توسيع الجدول الموجود بإضافة أعمدة جديدة للأولويات والتعيين وتتبع SLA</p>
+        </div>
+        <table class="schema-table">
+            <thead>
+                <tr>
+                    <th>العمود</th>
+                    <th>النوع</th>
+                    <th>الوصف</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>UUID</td><td>المفتاح الأساسي</td><td><span class="status-badge status-existing">موجود</span></td></tr>
+                <tr><td><code>ticket_number</code></td><td>SERIAL</td><td>رقم تسلسلي فريد للعرض</td><td><span class="status-badge status-new">جديد</span></td></tr>
+                <tr><td><code>user_id</code></td><td>UUID FK</td><td>مرجع لجدول profiles</td><td><span class="status-badge status-existing">موجود</span></td></tr>
+                <tr><td><code>company_id</code></td><td>UUID FK</td><td>مرجع لجدول companies</td><td><span class="status-badge status-existing">موجود</span></td></tr>
+                <tr><td><code>order_id</code></td><td>UUID FK</td><td>مرجع لجدول orders (اختياري)</td><td><span class="status-badge status-existing">موجود</span></td></tr>
+                <tr><td><code>category</code></td><td>VARCHAR(50)</td><td>فئة التذكرة</td><td><span class="status-badge status-existing">موجود</span></td></tr>
+                <tr><td><code>subject</code></td><td>TEXT</td><td>عنوان التذكرة</td><td><span class="status-badge status-new">جديد</span></td></tr>
+                <tr><td><code>status</code></td><td>VARCHAR(20)</td><td>open, in_progress, resolved, closed</td><td><span class="status-badge status-enhance">محسّن</span></td></tr>
+                <tr><td><code>priority</code></td><td>VARCHAR(20)</td><td>urgent, high, medium, low</td><td><span class="status-badge status-new">جديد</span></td></tr>
+                <tr><td><code>assigned_to</code></td><td>UUID FK</td><td>موظف الدعم المعيّن</td><td><span class="status-badge status-new">جديد</span></td></tr>
+                <tr><td><code>resolved_at</code></td><td>TIMESTAMP</td><td>وقت حل التذكرة</td><td><span class="status-badge status-new">جديد</span></td></tr>
+                <tr><td><code>closed_at</code></td><td>TIMESTAMP</td><td>وقت إغلاق التذكرة</td><td><span class="status-badge status-new">جديد</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ticket_messages -->
+    <div class="tab-content" id="tab-messages">
+        <div class="highlight-box">
+            <p><strong>ticket_messages</strong> - جدول جديد لتخزين المحادثات المترابطة داخل كل تذكرة</p>
+        </div>
+        <table class="schema-table">
+            <thead>
+                <tr><th>العمود</th><th>النوع</th><th>الوصف</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>UUID</td><td>المفتاح الأساسي</td></tr>
+                <tr><td><code>ticket_id</code></td><td>UUID FK</td><td>مرجع لجدول support_tickets</td></tr>
+                <tr><td><code>user_id</code></td><td>UUID FK</td><td>مرجع لجدول profiles (المرسل)</td></tr>
+                <tr><td><code>message</code></td><td>TEXT</td><td>محتوى الرسالة</td></tr>
+                <tr><td><code>is_internal</code></td><td>BOOLEAN</td><td>ملاحظة داخلية (لا تظهر للعميل)</td></tr>
+                <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>وقت الإنشاء</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ticket_attachments -->
+    <div class="tab-content" id="tab-attachments">
+        <div class="highlight-box">
+            <p><strong>ticket_attachments</strong> - جدول جديد لإدارة الملفات المرفقة بالتذاكر</p>
+        </div>
+        <table class="schema-table">
+            <thead>
+                <tr><th>العمود</th><th>النوع</th><th>الوصف</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>UUID</td><td>المفتاح الأساسي</td></tr>
+                <tr><td><code>message_id</code></td><td>UUID FK</td><td>مرجع لجدول ticket_messages</td></tr>
+                <tr><td><code>file_url</code></td><td>TEXT</td><td>رابط الملف في Supabase Storage</td></tr>
+                <tr><td><code>file_name</code></td><td>TEXT</td><td>اسم الملف الأصلي</td></tr>
+                <tr><td><code>file_type</code></td><td>VARCHAR(100)</td><td>نوع الملف (MIME type)</td></tr>
+                <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>وقت الإنشاء</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- live_chat_sessions -->
+    <div class="tab-content" id="tab-sessions">
+        <div class="highlight-box">
+            <p><strong>live_chat_sessions</strong> - جدول جديد لتتبع جلسات الدردشة المباشرة بين العملاء وموظفي الدعم</p>
+        </div>
+        <table class="schema-table">
+            <thead>
+                <tr><th>العمود</th><th>النوع</th><th>الوصف</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>UUID</td><td>المفتاح الأساسي</td></tr>
+                <tr><td><code>user_id</code></td><td>UUID FK</td><td>مرجع لجدول profiles (العميل)</td></tr>
+                <tr><td><code>company_id</code></td><td>UUID FK</td><td>مرجع لجدول companies</td></tr>
+                <tr><td><code>csr_id</code></td><td>UUID FK</td><td>مرجع لجدول profiles (موظف الدعم)</td></tr>
+                <tr><td><code>status</code></td><td>VARCHAR(20)</td><td>queued, active, ended, abandoned</td></tr>
+                <tr><td><code>ai_conversation_id</code></td><td>UUID FK</td><td>مرجع لمحادثة AI السابقة</td></tr>
+                <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>وقت بدء الطلب</td></tr>
+                <tr><td><code>started_at</code></td><td>TIMESTAMP</td><td>وقت انضمام موظف الدعم</td></tr>
+                <tr><td><code>ended_at</code></td><td>TIMESTAMP</td><td>وقت انتهاء الجلسة</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- live_chat_messages -->
+    <div class="tab-content" id="tab-chat-msgs">
+        <div class="highlight-box">
+            <p><strong>live_chat_messages</strong> - جدول جديد لتخزين رسائل الدردشة المباشرة</p>
+        </div>
+        <table class="schema-table">
+            <thead>
+                <tr><th>العمود</th><th>النوع</th><th>الوصف</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>id</code></td><td>UUID</td><td>المفتاح الأساسي</td></tr>
+                <tr><td><code>session_id</code></td><td>UUID FK</td><td>مرجع لجدول live_chat_sessions</td></tr>
+                <tr><td><code>sender_id</code></td><td>UUID FK</td><td>مرجع لجدول profiles (المرسل)</td></tr>
+                <tr><td><code>sender_role</code></td><td>VARCHAR(20)</td><td>user أو csr</td></tr>
+                <tr><td><code>message</code></td><td>TEXT</td><td>محتوى الرسالة</td></tr>
+                <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>وقت الإنشاء</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Flows Section -->
+<section class="section" id="flows">
+    <div class="section-header">
+        <div class="section-tag" id="flowTag">سير العمل</div>
+        <h2 class="section-title" id="flowTitle">مخططات سير العمل</h2>
+        <p class="section-desc" id="flowDesc">المسارات الرئيسية التي يمر بها العميل وموظف الدعم في النظام</p>
+    </div>
+
+    <div class="flow-container fade-in">
+        <div class="flow-card">
+            <img src="images/ticket_flow.png" alt="Ticketing System Flowchart">
+            <div class="flow-card-content">
+                <h3 id="ticketFlowTitle">مسار نظام التذاكر</h3>
+                <p id="ticketFlowDesc">يوضح هذا المخطط الرحلة الكاملة لتذكرة الدعم من لحظة إنشائها من قبل العميل، مروراً بتعيينها لموظف الدعم والرد عليها، وصولاً إلى حلها وإغلاقها. يتضمن المخطط أيضاً آلية الإغلاق التلقائي بعد 7 أيام من الحل.</p>
+            </div>
+        </div>
+        <div class="flow-card">
+            <img src="images/handoff_flow.png" alt="Live Chat Handoff Flowchart">
+            <div class="flow-card-content">
+                <h3 id="handoffFlowTitle">مسار التحويل البشري</h3>
+                <p id="handoffFlowDesc">يوضح هذا المخطط عملية الانتقال من المساعد الذكي إلى موظف خدمة العملاء. يشمل التحقق من ساعات العمل وتوفر الموظفين ونظام الطابور ونقل سياق المحادثة، مع خيارات بديلة مثل إنشاء تذكرة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLA Section -->
+<section class="section" id="sla">
+    <div class="section-header">
+        <div class="section-tag" id="slaTag">اتفاقية مستوى الخدمة</div>
+        <h2 class="section-title" id="slaTitle">معايير SLA للتذاكر</h2>
+        <p class="section-desc" id="slaDesc">أوقات الاستجابة والحل المستهدفة حسب أولوية التذكرة</p>
+    </div>
+
+    <div class="sla-grid fade-in">
+        <div class="sla-card" style="border-top: 3px solid #ef4444;">
+            <div class="priority" style="color: #ef4444;" id="slaUrgent">عاجل (Urgent)</div>
+            <div class="time">1</div>
+            <div class="unit" id="slaUrgentUnit">ساعة للاستجابة الأولى</div>
+            <div style="margin-top: 8px; font-size: 0.8rem; color: var(--light-3);" id="slaUrgentResolve">4 ساعات للحل</div>
+        </div>
+        <div class="sla-card" style="border-top: 3px solid #f59e0b;">
+            <div class="priority" style="color: #f59e0b;" id="slaHigh">مرتفع (High)</div>
+            <div class="time">4</div>
+            <div class="unit" id="slaHighUnit">ساعات للاستجابة الأولى</div>
+            <div style="margin-top: 8px; font-size: 0.8rem; color: var(--light-3);" id="slaHighResolve">24 ساعة للحل</div>
+        </div>
+        <div class="sla-card" style="border-top: 3px solid #3b82f6;">
+            <div class="priority" style="color: #3b82f6;" id="slaMedium">متوسط (Medium)</div>
+            <div class="time">8</div>
+            <div class="unit" id="slaMediumUnit">ساعات للاستجابة الأولى</div>
+            <div style="margin-top: 8px; font-size: 0.8rem; color: var(--light-3);" id="slaMediumResolve">48 ساعة للحل</div>
+        </div>
+        <div class="sla-card" style="border-top: 3px solid #10b981;">
+            <div class="priority" style="color: #10b981;" id="slaLow">منخفض (Low)</div>
+            <div class="time">24</div>
+            <div class="unit" id="slaLowUnit">ساعة للاستجابة الأولى</div>
+            <div style="margin-top: 8px; font-size: 0.8rem; color: var(--light-3);" id="slaLowResolve">72 ساعة للحل</div>
+        </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top: 30px;">
+        <p id="slaNote"><strong>آلية التصعيد:</strong> عند اقتراب التذكرة من وقت SLA المحدد (80% من الوقت)، يتم إرسال تنبيه بريد إلكتروني تلقائي لموظف الدعم المعيّن. عند تجاوز وقت SLA، يتم تصعيد التذكرة تلقائياً للمدير مع إشعار بريد إلكتروني.</p>
+    </div>
+</section>
+
+<!-- Roadmap Section -->
+<section class="section" id="roadmap">
+    <div class="section-header">
+        <div class="section-tag" id="roadTag">خطة التنفيذ</div>
+        <h2 class="section-title" id="roadTitle">خارطة الطريق - 6 أسابيع</h2>
+        <p class="section-desc" id="roadDesc">خطة تنفيذ مرحلية تضمن إطلاق تدريجي ومستقر لكل مكون</p>
+    </div>
+
+    <div class="timeline fade-in">
+        <div class="timeline-item">
+            <div class="timeline-dot" style="background: var(--primary);"></div>
+            <div class="timeline-content">
+                <div class="timeline-phase" id="phase1Tag">المرحلة 1 - الأسبوع 1-2</div>
+                <div class="timeline-title" id="phase1Title">تطوير نظام التذاكر المتقدم</div>
+                <div class="timeline-desc" id="phase1Desc">
+                    توسيع جدول support_tickets بإضافة الأعمدة الجديدة (subject, priority, assigned_to, resolved_at, closed_at). إنشاء جداول ticket_messages و ticket_attachments. بناء صفحة "تذاكري" في بوابة العميل مع واجهة قائمة التذاكر وعرض التفاصيل والرد. بناء لوحة إدارة التذاكر في بوابة المدير مع التعيين وتغيير الحالة والأولوية. ربط إشعارات البريد الإلكتروني عبر وظيفة send-notification-email الموجودة.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot" style="background: var(--secondary);"></div>
+            <div class="timeline-content">
+                <div class="timeline-phase" id="phase2Tag">المرحلة 2 - الأسبوع 3-5</div>
+                <div class="timeline-title" id="phase2Title">بناء نظام الدردشة المباشرة والتحويل البشري</div>
+                <div class="timeline-desc" id="phase2Desc">
+                    إنشاء جداول live_chat_sessions و live_chat_messages. تطوير Supabase Edge Function جديدة لإدارة جلسات الدردشة والطابور وتعيين الموظفين. تعديل مكون AIAssistantChatbot لإضافة زر "تحدث مع موظف" وآلية كشف المشاعر. بناء لوحة تحكم موظف خدمة العملاء (CSR Dashboard) لإدارة المحادثات المتعددة. تنفيذ آلية نقل سياق محادثة AI إلى موظف الدعم.
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot" style="background: var(--success);"></div>
+            <div class="timeline-content">
+                <div class="timeline-phase" id="phase3Tag">المرحلة 3 - الأسبوع 6</div>
+                <div class="timeline-title" id="phase3Title">التكامل والإطلاق</div>
+                <div class="timeline-desc" id="phase3Desc">
+                    إنشاء صفحة مركز الدعم الموحد (/client/support) بواجهة التبويبات. دمج جميع المكونات (المساعد الذكي + التذاكر + الدردشة المباشرة + الأسئلة الشائعة). إضافة رابط "مركز الدعم" في القائمة الجانبية لبوابة العميل. اختبار شامل وضمان الجودة. نشر جميع المكونات الجديدة في بيئة الإنتاج.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lovable Prompts Section -->
+<section class="section" id="prompts">
+    <div class="section-header">
+        <div class="section-tag" id="promptTag">أوامر Lovable AI</div>
+        <h2 class="section-title" id="promptTitle">أوامر جاهزة للتنفيذ في Lovable</h2>
+        <p class="section-desc" id="promptDesc">أوامر مفصلة يمكن نسخها مباشرة إلى Lovable AI لبناء كل مكون</p>
+    </div>
+
+    <!-- Prompt 1: Database -->
+    <div class="prompt-box fade-in">
+        <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.1rem; font-weight: 700;" id="prompt1Title">1. توسيع قاعدة البيانات</h3>
+        </div>
+        <pre id="prompt1Code">I need to extend the support system database. Please create the following Supabase migrations:
+
+1. ALTER TABLE support_tickets:
+   - Add column: ticket_number SERIAL UNIQUE
+   - Add column: subject TEXT NOT NULL DEFAULT ''
+   - Add column: priority VARCHAR(20) NOT NULL DEFAULT 'medium' CHECK (priority IN ('urgent', 'high', 'medium', 'low'))
+   - Add column: assigned_to UUID REFERENCES profiles(id)
+   - Add column: resolved_at TIMESTAMP WITH TIME ZONE
+   - Add column: closed_at TIMESTAMP WITH TIME ZONE
+   - Change status CHECK to: ('open', 'in_progress', 'waiting_client', 'resolved', 'closed')
+
+2. CREATE TABLE ticket_messages:
+   - id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+   - ticket_id UUID NOT NULL REFERENCES support_tickets(id) ON DELETE CASCADE
+   - user_id UUID NOT NULL REFERENCES auth.users(id)
+   - message TEXT NOT NULL
+   - is_internal BOOLEAN DEFAULT false (for CSR-only notes)
+   - created_at TIMESTAMPTZ DEFAULT now()
+   - RLS: Users see non-internal messages for their tickets, admins see all
+
+3. CREATE TABLE ticket_attachments:
+   - id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+   - message_id UUID NOT NULL REFERENCES ticket_messages(id) ON DELETE CASCADE
+   - file_url TEXT NOT NULL
+   - file_name TEXT NOT NULL
+   - file_type VARCHAR(100) NOT NULL
+   - file_size INTEGER
+   - created_at TIMESTAMPTZ DEFAULT now()
+   - RLS: Same as ticket_messages
+
+4. CREATE TABLE live_chat_sessions:
+   - id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+   - user_id UUID NOT NULL REFERENCES auth.users(id)
+   - company_id UUID REFERENCES companies(id)
+   - csr_id UUID REFERENCES profiles(id)
+   - status VARCHAR(20) DEFAULT 'queued' CHECK (status IN ('queued', 'active', 'ended', 'abandoned'))
+   - ai_conversation_id UUID REFERENCES ai_assistant_conversations(id)
+   - created_at TIMESTAMPTZ DEFAULT now()
+   - started_at TIMESTAMPTZ
+   - ended_at TIMESTAMPTZ
+   - RLS: Users see own sessions, admins see all
+
+5. CREATE TABLE live_chat_messages:
+   - id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+   - session_id UUID NOT NULL REFERENCES live_chat_sessions(id) ON DELETE CASCADE
+   - sender_id UUID NOT NULL REFERENCES auth.users(id)
+   - sender_role VARCHAR(20) NOT NULL CHECK (sender_role IN ('user', 'csr'))
+   - message TEXT NOT NULL
+   - created_at TIMESTAMPTZ DEFAULT now()
+   - RLS: Participants of the session can see messages
+
+Create Supabase Storage bucket 'ticket-attachments' for file uploads.
+Add proper indexes on ticket_id, session_id, user_id, company_id, and created_at columns.</pre>
+    </div>
+
+    <!-- Prompt 2: Ticketing UI -->
+    <div class="prompt-box fade-in" style="margin-top: 30px;">
+        <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.1rem; font-weight: 700;" id="prompt2Title">2. بناء واجهة نظام التذاكر (بوابة العميل)</h3>
+        </div>
+        <pre id="prompt2Code">Build a complete support ticketing system for the client portal. Add a new route /client/support with the following:
+
+1. Support Center Page (src/portals/client/pages/ClientSupport.tsx):
+   - Tabbed interface with 4 tabs: AI Assistant, My Tickets, Live Chat, FAQ
+   - Add to client portal navigation sidebar with Headphones icon
+   - Add route in App.tsx under client routes
+
+2. My Tickets Tab:
+   - Ticket list with columns: Ticket #, Subject, Category, Status, Priority, Last Updated
+   - Status badges: Open (blue), In Progress (yellow), Resolved (green), Closed (gray)
+   - Priority badges: Urgent (red), High (orange), Medium (blue), Low (green)
+   - Filter by status and priority
+   - "New Ticket" button opens creation form
+   - Click ticket to open detail view
+
+3. Ticket Detail View:
+   - Show ticket info header (number, subject, status, priority, created date)
+   - Conversation thread showing all messages chronologically
+   - Messages from client on right (blue), from CSR on left (gray)
+   - Internal notes should NOT be visible to client
+   - Reply form with text area and file attachment button
+   - "Close Ticket" button when status is 'resolved'
+
+4. New Ticket Form:
+   - Category dropdown (same categories as ContactSupportModal)
+   - Subject text input
+   - Message textarea
+   - File attachment (optional)
+   - Related Order dropdown (optional, shows user's recent orders)
+
+5. Hooks:
+   - useClientTickets() - fetch tickets for current company
+   - useTicketDetail(ticketId) - fetch single ticket with messages
+   - useCreateTicket() - create new ticket
+   - useReplyToTicket() - add message to ticket
+
+Use the existing ContactSupportModal categories and styling patterns.
+Support both Arabic and English with useTranslation.
+Use shadcn/ui components matching the existing portal design.</pre>
+    </div>
+
+    <!-- Prompt 3: Admin Ticket Dashboard -->
+    <div class="prompt-box fade-in" style="margin-top: 30px;">
+        <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.1rem; font-weight: 700;" id="prompt3Title">3. بناء لوحة إدارة التذاكر (بوابة المدير)</h3>
+        </div>
+        <pre id="prompt3Code">Build an admin ticket management dashboard. Add a new route /admin/support-tickets:
+
+1. Admin Support Dashboard (src/pages/AdminSupportTickets.tsx):
+   - Overview stats: Total Open, Unassigned, High Priority, SLA At Risk
+   - Ticket list with all columns including Assigned To
+   - Filters: Status, Priority, Category, Assigned CSR, Date Range
+   - Bulk actions: Assign, Change Priority, Change Status
+
+2. Admin Ticket Detail:
+   - Same conversation view as client but with additional features
+   - Assign to CSR dropdown (shows admin users)
+   - Change status and priority
+   - Add internal note (is_internal = true, not visible to client)
+   - SLA timer showing time since creation and time remaining
+
+3. Email Notifications (extend send-notification-email):
+   - New template: 'support_ticket_created' - sent to admin when new ticket
+   - New template: 'support_ticket_assigned' - sent to CSR when assigned
+   - New template: 'support_ticket_reply' - sent to client when CSR replies
+   - New template: 'support_ticket_resolved' - sent to client when resolved
+   - New template: 'support_ticket_sla_warning' - sent to CSR at 80% SLA time
+
+4. Add route in App.tsx under admin routes
+5. Add "Support Tickets" to admin sidebar navigation with badge showing open count</pre>
+    </div>
+
+    <!-- Prompt 4: Live Chat -->
+    <div class="prompt-box fade-in" style="margin-top: 30px;">
+        <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.1rem; font-weight: 700;" id="prompt4Title">4. بناء نظام الدردشة المباشرة والتحويل البشري</h3>
+        </div>
+        <pre id="prompt4Code">Build a live chat system with AI-to-human handoff. This integrates with the existing AIAssistantChatbot:
+
+1. Modify AIAssistantChatbot.tsx:
+   - Add "Talk to a Human" button (تحدث مع موظف) below the chat input
+   - When clicked, check if within business hours (9AM-6PM Sun-Thu, Dubai timezone)
+   - If outside hours: show message with business hours and offer to create ticket
+   - If within hours: create live_chat_session with status 'queued'
+   - Pass ai_conversation_id to link the AI conversation
+   - Show queue position and estimated wait time
+   - When CSR accepts: transition chat UI to live mode
+
+2. Create new Supabase Edge Function 'manage-live-chat':
+   - POST /start: Create session, check agent availability
+   - POST /accept: CSR accepts a queued session
+   - POST /end: End session, optionally create ticket
+   - GET /queue: Get current queue status
+   - GET /history: Get AI conversation transcript for CSR context
+
+3. CSR Live Chat Dashboard (admin portal):
+   - New route: /admin/live-chat
+   - Show incoming chat queue with user info and wait time
+   - "Accept" button to take a chat
+   - Chat interface with real-time messaging (use Supabase Realtime)
+   - Show AI conversation transcript in sidebar panel
+   - "Create Ticket" and "End Chat" actions
+   - Support multiple concurrent chats
+
+4. Use Supabase Realtime for live messaging:
+   - Subscribe to live_chat_messages for the active session
+   - Subscribe to live_chat_sessions for queue updates
+
+5. Business hours check utility:
+   - Dubai timezone (Asia/Dubai, UTC+4)
+   - Working days: Sunday to Thursday
+   - Working hours: 9:00 AM to 6:00 PM
+   - Consider public holidays table if exists</pre>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>MyEman AI-Powered Customer Service Center - System Specification v1.0</p>
+    <p style="margin-top: 8px; font-size: 0.8rem;">February 2026 | Prepared by Manus AI</p>
+</footer>
+
+<script>
+    // Language toggle
+    let currentLang = 'ar';
+    
+    const translations = {
+        en: {
+            heroBadge: 'System Specification - Version 1.0',
+            heroTitle: 'AI-Powered Customer Service Center',
+            heroDesc: 'An integrated system combining artificial intelligence and human support to deliver an exceptional customer service experience for MyEman clients through the company management portal',
+            statComponents: 'Core Components',
+            statTables: 'New Database Tables',
+            statWeeks: 'Weeks to Implement',
+            statAvail: 'AI Assistant Availability',
+            currentTag: 'Current State',
+            currentTitle: 'Current System Analysis',
+            currentDesc: 'Based on a comprehensive analysis of the existing MyEman codebase, we identified existing components and those that need to be built or enhanced',
+            existingTitle: 'Existing Components',
+            newTitle: 'Components to Build',
+            compTag: 'Core Components',
+            compTitle: 'Three Pillars of Integrated Customer Service',
+            compDesc: 'Each component is designed to work independently and in integration with others to deliver a seamless experience',
+            archTag: 'Technical Architecture',
+            archTitle: 'System Architecture',
+            archDesc: 'Built on the existing MyEman infrastructure using React + Supabase + Lovable AI',
+            dbTag: 'Database',
+            dbTitle: 'Database Schema',
+            dbDesc: 'New tables and modifications required for the Supabase PostgreSQL database',
+            flowTag: 'Workflows',
+            flowTitle: 'Workflow Diagrams',
+            flowDesc: 'Primary paths that clients and support staff follow through the system',
+            slaTag: 'Service Level Agreement',
+            slaTitle: 'Ticket SLA Standards',
+            slaDesc: 'Target response and resolution times by ticket priority',
+            roadTag: 'Implementation Plan',
+            roadTitle: 'Roadmap - 6 Weeks',
+            roadDesc: 'A phased implementation plan ensuring gradual and stable launch of each component',
+            promptTag: 'Lovable AI Prompts',
+            promptTitle: 'Ready-to-Execute Lovable Prompts',
+            promptDesc: 'Detailed prompts that can be copied directly to Lovable AI to build each component',
+        }
+    };
+
+    function toggleLanguage() {
+        const html = document.documentElement;
+        const btn = document.getElementById('langBtn');
+        
+        if (currentLang === 'ar') {
+            currentLang = 'en';
+            html.lang = 'en';
+            html.dir = 'ltr';
+            btn.textContent = 'العربية';
+            
+            // Apply English translations
+            Object.keys(translations.en).forEach(key => {
+                const el = document.getElementById(key);
+                if (el) el.textContent = translations.en[key];
+            });
+        } else {
+            currentLang = 'ar';
+            html.lang = 'ar';
+            html.dir = 'rtl';
+            btn.textContent = 'English';
+            
+            // Reload page to restore Arabic
+            location.reload();
+        }
+    }
+
+    // Tab system
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
